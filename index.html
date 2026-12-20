@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Історія України • НМТ Тренажер: Розгортання визвольних змагань</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#3730a3',
+              gold: '#d97706',
+              emerald: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Верхня навігаційна панель -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 via-indigo-600 to-amber-500 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+          НМТ
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            Історія України • Визвольні змагання (1917–1921)
+          </h1>
+          <p class="text-xs text-slate-500 truncate hidden sm:block">
+            10 клас • За підручником В. Власова, С. Кульчицького
+          </p>
+        </div>
+      </div>
+
+      <!-- Перемикач режимів -->
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0" aria-label="Режими роботи">
+        <button id="mode-training" onclick="switchMode('training')" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          Тренування
+        </button>
+        <button id="mode-study" onclick="switchMode('study')" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          Навчання
+        </button>
+        <button id="mode-exam" onclick="switchMode('exam')" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          Перевірка (НМТ)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Сповіщення / Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg border border-slate-700 fade-in"></div>
+
+  <!-- Основний контент -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Режим НАВЧАННЯ -->
+    <section id="section-study" class="hidden space-y-6 fade-in">
+      <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-indigo-50 via-white to-amber-50">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 mb-2">
+              Довідник-конспект • Власов і Кульчицький
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Розгортання визвольних змагань (1917–1921)</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base">
+              Ключові етапи, документи, постаті та хронологія для підготовки до НМТ.
+            </p>
+          </div>
+          <button onclick="switchMode('training')" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm shadow-sm transition shrink-0">
+            Перейти до тренування →
+          </button>
+        </div>
+
+        <!-- Фільтр тем -->
+        <div id="study-filters" class="flex flex-wrap gap-2 mt-5"></div>
+      </div>
+
+      <!-- Картки конспекту -->
+      <div id="study-topics" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Постаті діячів -->
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          Ключові постаті доби визвольних змагань
+        </h3>
+        <div id="study-figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Хронологічна таблиця -->
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          Опорна хронологія для НМТ
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2.5 pr-4 font-semibold">Дата</th>
+                <th class="py-2.5 pr-4 font-semibold">Подія</th>
+                <th class="py-2.5 font-semibold">Значення</th>
+              </tr>
+            </thead>
+            <tbody id="study-timeline" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Режим ТРЕНУВАННЯ та ПЕРЕВІРКИ (НМТ) -->
+    <section id="section-quiz" class="space-y-6 fade-in">
+      <!-- Панель статусу -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-500">Режим</div>
+          <div id="stat-mode" class="text-base sm:text-lg font-extrabold text-indigo-800 mt-0.5">Тренування</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-500">Набрано балів</div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+            <span id="stat-score">0</span> <span class="text-sm font-semibold text-slate-400">/ <span id="stat-max-score">0</span></span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-500">Оцінка (12-бальна)</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="stat-grade12" class="text-lg sm:text-xl font-extrabold text-emerald-700">1</span>
+            <span class="text-xs text-slate-500">НМТ ~<span id="stat-nmt-approx">100</span></span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-500" id="stat-timer-label">Прогрес</div>
+          <div id="stat-timer-value" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-0.5">0 / 25</div>
+        </div>
+      </div>
+
+      <!-- Основна сітка: Завдання + Навігатор -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Картка завдання -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number" class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold">Завдання 1 / 25</span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-semibold"></span>
+              <span id="q-points-badge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-flag" onclick="toggleFlagCurrent()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                Повторити
+              </button>
+              <button id="btn-hint" onclick="toggleHint()" class="px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50/70 text-xs font-semibold text-amber-800 hover:bg-amber-100 transition">
+                Підказка
+              </button>
+            </div>
+          </div>
+
+          <!-- Текст питання -->
+          <div>
+            <p id="q-topic" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5"></p>
+            <h2 id="q-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          </div>
+
+          <!-- Підказка -->
+          <div id="q-hint-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-950 fade-in"></div>
+
+          <!-- Контейнер варіантів / відповідності / послідовності -->
+          <div id="q-workspace" class="space-y-3"></div>
+
+          <!-- Результат перевірки (у тренуванні або після завершення іспиту) -->
+          <div id="q-feedback" class="hidden rounded-xl p-4 border text-sm fade-in"></div>
+
+          <!-- Кнопки дій -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+              ← Попереднє
+            </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="checkCurrentAnswer()" id="btn-check" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm shadow-sm transition">
+                Перевірити відповідь
+              </button>
+              <button onclick="nextQuestion()" id="btn-next" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+                Наступне →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Права колонка: Навігатор по 25 завданнях -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Навігація (25 завдань)</h3>
+              <span class="text-xs text-slate-500">Прапорець = повторити</span>
+            </div>
+            <div id="question-grid" class="grid grid-cols-5 gap-2"></div>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2">
+              <button onclick="finishSession()" id="btn-finish" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+                Завершити та отримати звіт
+              </button>
+              <button onclick="resetSession()" class="w-full py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+                Скинути спробу
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 text-xs text-slate-600 space-y-2">
+            <div class="font-bold text-slate-800">Критерії оцінювання</div>
+            <p>• Одиничний вибір (А–Г): <b>1 бал</b></p>
+            <p>• Множинний вибір (3 з 7): <b>до 3 балів</b></p>
+            <p>• Хронологічна послідовність: <b>до 3 балів</b></p>
+            <p>• Відповідність (3–4 пари): <b>до 3–4 балів</b></p>
+            <p class="pt-1 text-slate-500">12-бальна шкала розраховується пропорційно до максимального балу.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Підсумковий звіт -->
+      <div id="summary-panel" class="hidden glass-card rounded-2xl p-6 sm:p-8 space-y-6 fade-in">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-2">
+              Підсумковий звіт
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Результати проходження</h2>
+            <p id="summary-subtitle" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyReport()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-semibold text-sm transition">
+              Копіювати звіт
+            </button>
+            <button onclick="toggleErrorsFilter()" id="btn-errors-filter" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition">
+              Показати лише помилки
+            </button>
+            <button onclick="resetSession()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition">
+              Пройти ще раз
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-5">
+            <div class="text-xs font-semibold text-indigo-700">Тестовий бал</div>
+            <div id="sum-score" class="text-3xl font-extrabold text-indigo-950 mt-1"></div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-5">
+            <div class="text-xs font-semibold text-emerald-700">Оцінка за 12-бальною шкалою</div>
+            <div id="sum-grade12" class="text-3xl font-extrabold text-emerald-950 mt-1"></div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
+            <div class="text-xs font-semibold text-amber-700">Орієнтовний бал НМТ (100–200)</div>
+            <div id="sum-nmt" class="text-3xl font-extrabold text-amber-950 mt-1"></div>
+          </div>
+        </div>
+
+        <div id="summary-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>НМТ Тренажер • Історія України, 10 клас (Власов, Кульчицький)</span>
+      <span>Прогрес зберігається локально у браузері (localStorage)</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ДОВІДНИК-КОНСПЕКТ (РЕЖИМ «НАВЧАННЯ»)
+    // =========================================================================
+    const STUDY_TOPICS = [
+      {
+        id: 'ucr',
+        tag: 'УЦР та Універсали',
+        title: 'Українська Центральна Рада (1917–1918)',
+        points: [
+          'Утворена в березні 1917 р. у Києві; голова — Михайло Грушевський.',
+          'I Універсал (червень 1917 р.) — проголошення автономії України у складі Росії.',
+          'II Універсал (липень 1917 р.) — компроміс із Тимчасовим урядом, створення Генерального Секретаріату (голова — Володимир Винниченко).',
+          'III Універсал (листопад 1917 р.) — проголошення Української Народної Республіки (УНР).',
+          'IV Універсал (січень 1918 р.) — проголошення повної незалежності УНР.'
+        ]
+      },
+      {
+        id: 'brest',
+        tag: 'Дипломатія та оборона',
+        title: 'Берестейський мир і бій під Крутами',
+        points: [
+          '29 січня 1918 р. — бій під Крутами, стримування більшовицького наступу на Київ.',
+          '9 лютого 1918 р. — Берестейський мирний договір УНР із державами Четверного союзу (Німеччина, Австро-Угорщина, Болгарія, Османська імперія).',
+          'Договір забезпечив міжнародне визнання УНР та військову допомогу проти більшовиків.'
+        ]
+      },
+      {
+        id: 'hetmanate',
+        tag: 'Гетьманат',
+        title: 'Українська Держава Павла Скоропадського (1918)',
+        points: [
+          '29 квітня 1918 р. — державний переворот, проголошення гетьманату.',
+          'Зміцнення державного апарату, створення Української академії наук (В. Вернадський), відкриття університетів.',
+          'Земельна реформа та опора на заможне селянство викликали невдоволення частини суспільства; повалений у грудні 1918 р.'
+        ]
+      },
+      {
+        id: 'directory',
+        tag: 'Директорія та Злука',
+        title: 'Директорія УНР, ЗУНР та Акт Злуки',
+        points: [
+          'Листопад 1918 р. — Листопадовий чин у Львові, утворення Західноукраїнської Народної Республіки (ЗУНР, президент — Євген Петрушевич).',
+          '22 січня 1919 р. — Акт Злуки УНР і ЗУНР у єдину соборну державу.',
+          'Головний отаман військ УНР — Симон Петлюра.'
+        ]
+      },
+      {
+        id: 'campaigns',
+        tag: '1919–1921 рр.',
+        title: 'Трикутник смерті, Зимові походи та Холодний Яр',
+        points: [
+          'Осінь 1919 р. — «трикутник смерті» (боротьба Армії УНР одночасно проти більшовиків і денікінців).',
+          'Перший Зимовий похід (грудень 1919 — травень 1920 рр.) — рейд тилами ворога під командуванням Михайла Омеляновича-Павленка.',
+          'Холодноярська республіка (1919–1922 рр.) — осередок повстанського руху на Черкащині.',
+          'Другий Зимовий похід (листопад 1921 р.) — трагічний бій під Малими Зіньківцями та розстріл під Базаром.'
+        ]
+      },
+      {
+        id: 'peace',
+        tag: 'Завершення боротьби',
+        title: 'Махновський рух та Ризький мир (1921)',
+        points: [
+          'Повстанська армія Нестора Махна діяла переважно на Півдні України, укладала тимчасові союзи з більшовиками проти білогвардійців.',
+          '18 березня 1921 р. — Ризький мирний договір між Польщею, РСФРР та УСРР поділив українські землі, остаточно ліквідувавши державність УНР.'
+        ]
+      }
+    ];
+
+    const STUDY_FIGURES = [
+      { name: 'Михайло Грушевський', role: 'Голова УЦР', note: 'Історик, автор «Історії України-Руси», організатор державотворення 1917–1918 рр.' },
+      { name: 'Володимир Винниченко', role: 'Голова Генерального Секретаріату / Директорії', note: 'Письменник і політик, один із лідерів УСДРП.' },
+      { name: 'Павло Скоропадський', role: 'Гетьман Української Держави (1918)', note: 'Генерал, розбудував науку, освіту та фінансову систему.' },
+      { name: 'Симон Петлюра', role: 'Головний Отаман військ УНР', note: 'Керівник оборони УНР, укладач Варшавського договору (1920).' },
+      { name: 'Євген Петрушевич', role: 'Президент ЗУНР', note: 'Очолював уряд і державне будівництво на західноукраїнських землях.' },
+      { name: 'Петро Болбочан', role: 'Полковник Армії УНР', note: 'Керівник Кримської операції (1918), звільнення Харкова та Донбасу.' }
+    ];
+
+    const STUDY_TIMELINE = [
+      { date: 'Березень 1917', event: 'Утворення Української Центральної Ради', sig: 'Початок інституційного оформлення українського руху.' },
+      { date: '7 (20) листопада 1917', event: 'III Універсал УЦР', sig: 'Проголошення УНР.' },
+      { date: '9 (22) січня 1918', event: 'IV Універсал УЦР', sig: 'Проголошення незалежності УНР.' },
+      { date: '9 лютого 1918', event: 'Берестейський мирний договір', sig: 'Міжнародне визнання УНР.' },
+      { date: '29 квітня 1918', event: 'Проголошення Гетьманату П. Скоропадського', sig: 'Зміна форми правління на Українську Державу.' },
+      { date: '1 листопада 1918', event: 'Листопадовий чин у Львові', sig: 'Постання ЗУНР.' },
+      { date: '22 січня 1919', event: 'Акт Злуки УНР і ЗУНР', sig: 'Об’єднання двох українських держав.' },
+      { date: '18 березня 1921', event: 'Ризький мирний договір', sig: 'Поділ українських земель між Польщею та радянською стороною.' }
+    ];
+
+    // =========================================================================
+    // 25 ЗАВДАНЬ У ФОРМАТІ НМТ
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: 'single',
+        topic: 'УЦР та Універсали',
+        points: 1,
+        prompt: 'Яким документом Українська Центральна Рада проголосила створення Української Народної Республіки (у складі федеративної Росії)?',
+        options: ['I Універсалом', 'II Універсалом', 'III Універсалом', 'IV Універсалом'],
+        correct: 2,
+        hint: 'Цей документ ухвалено в листопаді 1917 р. після більшовицького перевороту в Петрограді.',
+        explanation: 'III Універсал (7 (20) листопада 1917 р.) проголосив УНР без остаточного розриву з Росією.'
+      },
+      {
+        id: 2,
+        type: 'single',
+        topic: 'УЦР та Універсали',
+        points: 1,
+        prompt: 'Хто очолював Українську Центральну Раду з моменту її створення у березні 1917 р.?',
+        options: ['Володимир Винниченко', 'Михайло Грушевський', 'Симон Петлюра', 'Дмитро Дорошенко'],
+        correct: 1,
+        hint: 'Видатний історик, автор багатотомної «Історії України-Руси».',
+        explanation: 'Михайло Грушевський був обраний головою УЦР заочно в березні 1917 р.'
+      },
+      {
+        id: 3,
+        type: 'single',
+        topic: 'Оборона УНР',
+        points: 1,
+        prompt: 'Яка подія відбулася 29 січня 1918 р. і стала символом жертовності української молоді?',
+        options: ['Кримська операція П. Болбочана', 'Бій під Крутами', 'Листопадовий чин у Львові', 'Бій під Мотовилівкою'],
+        correct: 1,
+        hint: 'Залізнична станція між Бахмачем і Ніжином.',
+        explanation: '29 січня 1918 р. під Крутами курсанти та козаки стримали наступ більшовицьких загонів М. Муравйова.'
+      },
+      {
+        id: 4,
+        type: 'single',
+        topic: 'Міжнародні договори',
+        points: 1,
+        prompt: 'Яке головне значення мав Берестейський мирний договір (9 лютого 1918 р.) для УНР?',
+        options: [
+          'Приєднав Галичину до УНР',
+          'Забезпечив міжнародне визнання УНР та підтримку проти більшовиків',
+          'Ліквідував поміщицьке землеволодіння',
+          'Встановив кордон по річці Збруч на користь Польщі'
+        ],
+        correct: 1,
+        hint: 'Договір укладено з державами Четверного союзу.',
+        explanation: 'УНР отримала визнання як самостійна держава та військову допомогу Німеччини й Австро-Угорщини.'
+      },
+      {
+        id: 5,
+        type: 'single',
+        topic: 'Гетьманат',
+        points: 1,
+        prompt: 'Яку наукову установу було засновано в листопаді 1918 р. за правління Павла Скоропадського?',
+        options: [
+          'Наукове товариство імені Шевченка',
+          'Українську академію наук',
+          'Києво-Могилянську академію',
+          'Інститут історії України'
+        ],
+        correct: 1,
+        hint: 'Її першим президентом став Володимир Вернадський.',
+        explanation: 'У листопаді 1918 р. створено Українську академію наук (УАН), відкрито нові університети та гімназії.'
+      },
+      {
+        id: 6,
+        type: 'single',
+        topic: 'Військова історія',
+        points: 1,
+        prompt: 'Керівником якого успішного походу навесні 1918 р. був полковник Армії УНР Петро Болбочан?',
+        options: [
+          'Кримської операції',
+          'Першого Зимового походу',
+          'Чортківської офензиви',
+          'Другого Зимового походу'
+        ],
+        correct: 0,
+        hint: 'Операція мала на меті вихід до узбережжя Чорного моря.',
+        explanation: 'Петро Болбочан очолював Запорізький корпус і Кримську операцію навесні 1918 р.'
+      },
+      {
+        id: 7,
+        type: 'single',
+        topic: 'ЗУНР',
+        points: 1,
+        prompt: 'Яка подія поклала початок існуванню Західноукраїнської Народної Республіки (ЗУНР)?',
+        options: [
+          'Акт Злуки в Києві',
+          'Листопадовий чин у Львові',
+          'Варшавський договір',
+          'Проскурівська угода'
+        ],
+        correct: 1,
+        hint: 'Відбулося 1 листопада 1918 р.',
+        explanation: 'У ніч на 1 листопада 1918 р. українські січові стрільці перебрали владу у Львові.'
+      },
+      {
+        id: 8,
+        type: 'single',
+        topic: 'Акт Злуки',
+        points: 1,
+        prompt: 'Коли відбулося урочисте проголошення Акта Злуки УНР і ЗУНР?',
+        options: ['9 лютого 1918 р.', '29 квітня 1918 р.', '22 січня 1919 р.', '18 березня 1921 р.'],
+        correct: 2,
+        hint: 'На Софійській площі в Києві.',
+        explanation: '22 січня 1919 р. на Софійському майдані в Києві проголошено об’єднання УНР і ЗУНР.'
+      },
+      {
+        id: 9,
+        type: 'single',
+        topic: 'Директорія УНР',
+        points: 1,
+        prompt: 'Хто обіймав посаду Головного Отамана військ УНР у період Директорії?',
+        options: ['Павло Скоропадський', 'Симон Петлюра', 'Євген Петрушевич', 'Нестор Махно'],
+        correct: 1,
+        hint: 'Згодом очолив Директорію УНР.',
+        explanation: 'Симон Петлюра був Головним Отаманом Армії УНР і одним із ключових керівників Директорії.'
+      },
+      {
+        id: 10,
+        type: 'single',
+        topic: 'Боротьба 1919 р.',
+        points: 1,
+        prompt: 'Що історики називають «трикутником смерті» восени 1919 р.?',
+        options: [
+          'Оточення Армії УНР між більшовиками та денікінцями',
+          'Союз УНР, Польщі та Румунії',
+          'Повстання в Києві, Одесі та Харкові',
+          'Розмежування лінії Збруча'
+        ],
+        correct: 0,
+        hint: 'Війська УНР опинилися в критичному тилу двох ворожих армій.',
+        explanation: 'Восени 1919 р. Армія УНР вела бої одночасно проти Червоної та Добровольчої (денікінської) армій.'
+      },
+      {
+        id: 11,
+        type: 'single',
+        topic: 'Повстанський рух',
+        points: 1,
+        prompt: 'Який регіон став центром Холодноярської республіки (1919–1922 рр.)?',
+        options: ['Галичина', 'Черкащина', 'Волинь', 'Закарпаття'],
+        correct: 1,
+        hint: 'Лісовий масив поблизу Чигирина.',
+        explanation: 'Холодний Яр на Черкащині був тривалим осередком українського збройного опору.'
+      },
+      {
+        id: 12,
+        type: 'single',
+        topic: 'Завершення змагань',
+        points: 1,
+        prompt: 'Який договір 1921 р. остаточно поділив українські землі між Польщею та радянською стороною?',
+        options: ['Берестейський', 'Варшавський', 'Ризький', 'Спаський'],
+        correct: 2,
+        hint: 'Підписаний 18 березня 1921 р.',
+        explanation: 'Ризький мирний договір (18 березня 1921 р.) закріпив поділ України та позбавив УНР міжнародної підтримки.'
+      },
+      {
+        id: 13,
+        type: 'single',
+        topic: 'Зимові походи',
+        points: 1,
+        prompt: 'Хто командував Першим Зимовим походом Армії УНР (1919–1920 рр.)?',
+        options: ['Михайло Омелянович-Павленко', 'Юрко Тютюнник', 'Василь Тютюнник', 'Микола Капустянський'],
+        correct: 0,
+        hint: 'Рейд тривав понад п’ять місяців тилами білих і червоних.',
+        explanation: 'Перший Зимовий похід очолював генерал-поручник Михайло Омелянович-Павленко.'
+      },
+      {
+        id: 14,
+        type: 'single',
+        topic: 'Махновський рух',
+        points: 1,
+        prompt: 'Якою була головна особливість махновського руху на Півдні України?',
+        options: [
+          'Прагнення відновити монархію Романових',
+          'Анархо-комуністична орієнтація та ситуативні союзи проти білогвардійців',
+          'Підтримка австро-німецької окупації',
+          'Створення регулярного дипломатичного корпусу в Парижі'
+        ],
+        correct: 1,
+        hint: 'Рух очолював Нестор Махно.',
+        explanation: 'Махновці відкидали будь-яку державну владу, але тимчасово співпрацювали з більшовиками проти денікінців і врангелівців.'
+      },
+      {
+        id: 15,
+        type: 'multiple',
+        topic: 'УЦР та державність',
+        points: 3,
+        prompt: 'Оберіть ТРИ положення, які стосуються IV Універсалу УЦР (січень 1918 р.).',
+        options: [
+          'Проголошення УНР самостійною, незалежною державою',
+          'Доручення уряду розпочати мирні переговори в Бересті',
+          'Запровадження спадкової монархії',
+          'Визнання верховенства Тимчасового уряду Росії',
+          'Ліквідація Генерального Секретаріату та створення Ради Народних Міністрів',
+          'Приєднання Східної Галичини до УНР',
+          'Заборона української мови в державних установах'
+        ],
+        correct: [0, 1, 4],
+        hint: 'Згадайте про незалежність, переговори та зміну назви уряду.',
+        explanation: 'IV Універсал проголосив незалежність УНР, санкціонував мирні переговори та перейменував уряд на Раду Народних Міністрів.'
+      },
+      {
+        id: 16,
+        type: 'multiple',
+        topic: 'Гетьманат',
+        points: 3,
+        prompt: 'Оберіть ТРИ характерні риси політики Гетьманату П. Скоропадського.',
+        options: [
+          'Відновлення права приватної власності на землю',
+          'Створення Української академії наук',
+          'Повна ліквідація судів і поліції',
+          'Опора на заможне селянство та промисловців',
+          'Відмова від власної грошової одиниці',
+          'Приєднання до РСФРР на правах автономії',
+          'Заборона кооперативного руху'
+        ],
+        correct: [0, 1, 3],
+        hint: 'Зверніть увагу на аграрну, культурну та соціальну опору гетьмана.',
+        explanation: 'Гетьманат повернув приватну власність, заснував УАН і спирався на заможні верстви.'
+      },
+      {
+        id: 17,
+        type: 'multiple',
+        topic: 'ЗУНР та дипломатія',
+        points: 3,
+        prompt: 'Оберіть ТРИ факти, що стосуються Західноукраїнської Народної Республіки.',
+        options: [
+          'Президент — Євген Петрушевич',
+          'Столицею спочатку був Львів, згодом — Станіславів (Івано-Франківськ)',
+          'Вела збройну боротьбу проти Польщі (українсько-польська війна)',
+          'Уклала союз із денікінцями проти УНР',
+          'Прийняла I Універсал у Києві',
+          'Утворила військо під назвою Вільне козацтво на Донбасі',
+          'Підписала Ризький мирний договір від свого імені'
+        ],
+        correct: [0, 1, 2],
+        hint: 'Згадайте керівництво, евакуацію уряду та головного супротивника.',
+        explanation: 'ЗУНР очолював Є. Петрушевич, уряд переїхав до Станіславова, а головним фронтом була війна з Польщею.'
+      },
+      {
+        id: 18,
+        type: 'chronology',
+        topic: 'Хронологія 1917–1918 рр.',
+        points: 3,
+        prompt: 'Установіть хронологічну послідовність подій (від найранішої до найпізнішої).',
+        items: [
+          { id: 'a', text: 'I Універсал УЦР' },
+          { id: 'b', text: 'III Універсал УЦР' },
+          { id: 'c', text: 'Берестейський мирний договір' },
+          { id: 'd', text: 'Проголошення Гетьманату П. Скоропадського' }
+        ],
+        correctOrder: ['a', 'b', 'c', 'd'],
+        hint: 'Червень 1917 → Листопад 1917 → Лютий 1918 → Квітень 1918.',
+        explanation: 'Правильна послідовність: I Універсал (червень 1917) → III Універсал (листопад 1917) → Берестейський мир (лютий 1918) → Гетьманат (квітень 1918).'
+      },
+      {
+        id: 19,
+        type: 'chronology',
+        topic: 'Хронологія 1918–1921 рр.',
+        points: 3,
+        prompt: 'Розташуйте події у хронологічному порядку.',
+        items: [
+          { id: 'a', text: 'Листопадовий чин у Львові' },
+          { id: 'b', text: 'Акт Злуки УНР і ЗУНР' },
+          { id: 'c', text: 'Початок Першого Зимового походу' },
+          { id: 'd', text: 'Ризький мирний договір' }
+        ],
+        correctOrder: ['a', 'b', 'c', 'd'],
+        hint: 'Листопад 1918 → Січень 1919 → Грудень 1919 → Березень 1921.',
+        explanation: 'Хронологія: Листопадовий чин (1918) → Акт Злуки (січень 1919) → Перший Зимовий похід (грудень 1919) → Ризький мир (1921).'
+      },
+      {
+        id: 20,
+        type: 'chronology',
+        topic: 'Етапи боротьби',
+        points: 3,
+        prompt: 'Установіть хронологічну послідовність документів і подій.',
+        items: [
+          { id: 'a', text: 'Утворення УЦР' },
+          { id: 'b', text: 'Бій під Крутами' },
+          { id: 'c', text: 'Повстання проти гетьмана та утворення Директорії' },
+          { id: 'd', text: 'Другий Зимовий похід' }
+        ],
+        correctOrder: ['a', 'b', 'c', 'd'],
+        hint: 'Березень 1917 → Січень 1918 → Листопад 1918 → Листопад 1921.',
+        explanation: 'Послідовність: УЦР (1917) → Крути (січень 1918) → Директорія (листопад 1918) → Другий Зимовий похід (1921).'
+      },
+      {
+        id: 21,
+        type: 'matching',
+        topic: 'Документи та зміст',
+        points: 4,
+        prompt: 'Установіть відповідність між документом / подією та його змістом.',
+        left: [
+          { id: 'L1', text: '1. I Універсал' },
+          { id: 'L2', text: '2. IV Універсал' },
+          { id: 'L3', text: '3. Акт Злуки' },
+          { id: 'L4', text: '4. Ризький договір' }
+        ],
+        right: [
+          { key: 'А', text: 'Проголошення автономії України у складі Росії' },
+          { key: 'Б', text: 'Проголошення повної незалежності УНР' },
+          { key: 'В', text: 'Об’єднання УНР і ЗУНР в єдину державу' },
+          { key: 'Г', text: 'Поділ українських земель між Польщею та радянською стороною' },
+          { key: 'Д', text: 'Запровадження монархічного устрою в Галичині' }
+        ],
+        correctMap: { L1: 'А', L2: 'Б', L3: 'В', L4: 'Г' },
+        hint: 'Зіставте ключові поняття: автономія, незалежність, соборність, поділ.',
+        explanation: '1–А, 2–Б, 3–В, 4–Г — кожен документ відповідає чіткому державно-правовому рішенню доби.'
+      },
+      {
+        id: 22,
+        type: 'matching',
+        topic: 'Постаті доби',
+        points: 4,
+        prompt: 'Установіть відповідність між історичним діячем та його роллю.',
+        left: [
+          { id: 'L1', text: '1. Михайло Грушевський' },
+          { id: 'L2', text: '2. Павло Скоропадський' },
+          { id: 'L3', text: '3. Євген Петрушевич' },
+          { id: 'L4', text: '4. Симон Петлюра' }
+        ],
+        right: [
+          { key: 'А', text: 'Голова Української Центральної Ради' },
+          { key: 'Б', text: 'Гетьман Української Держави (1918)' },
+          { id: 'В', text: 'Президент ЗУНР' },
+          { id: 'Г', text: 'Головний Отаман військ УНР' },
+          { id: 'Д', text: 'Командувач Добровольчої армії' }
+        ],
+        correctMap: { L1: 'А', L2: 'Б', L3: 'В', L4: 'Г' },
+        hint: 'Усі чотири постаті очолювали різні інституції або збройні сили українського руху.',
+        explanation: '1–А, 2–Б, 3–В, 4–Г.'
+      },
+      {
+        id: 23,
+        type: 'matching',
+        topic: 'Військові операції та походи',
+        points: 3,
+        prompt: 'Установіть відповідність між назвою операції / походу та її характеристикою.',
+        left: [
+          { id: 'L1', text: '1. Перший Зимовий похід' },
+          { id: 'L2', text: '2. Другий Зимовий похід' },
+          { id: 'L3', text: '3. Кримська операція' }
+        ],
+        right: [
+          { key: 'А', text: 'Рейд Армії УНР під командуванням М. Омеляновича-Павленка (1919–1920)' },
+          { key: 'Б', text: 'Листопадовий рейд 1921 р., що завершився боєм під Малими Зіньківцями' },
+          { id: 'В', text: 'Наступ Запорізького корпусу П. Болбочана у квітні 1918 р.' },
+          { key: 'Г', text: 'Оборона Києва від військ М. Муравйова в лютому 1919 р.' }
+        ],
+        correctMap: { L1: 'А', L2: 'Б', L3: 'В' },
+        hint: 'Зверніть увагу на роки та прізвища командирів.',
+        explanation: '1–А, 2–Б, 3–В.'
+      },
+      {
+        id: 24,
+        type: 'matching',
+        topic: 'Регіони та осередки',
+        points: 3,
+        prompt: 'Установіть відповідність між осередком / поняттям та регіоном.',
+        left: [
+          { id: 'L1', text: '1. Холодний Яр' },
+          { id: 'L2', text: '2. Листопадовий чин' },
+          { id: 'L3', text: '3. Гуляйпільський повстанський район' }
+        ],
+        right: [
+          { key: 'А', text: 'Черкащина' },
+          { key: 'Б', text: 'Східна Галичина (Львів)' },
+          { key: 'В', text: 'Південна Україна / Запоріжжя' },
+          { key: 'Г', text: 'Північна Буковина' }
+        ],
+        correctMap: { L1: 'А', L2: 'Б', L3: 'В' },
+        hint: 'Холодний Яр — Наддніпрянщина, Листопадовий чин — Львів, Махно — Гуляйполе.',
+        explanation: '1–А, 2–Б, 3–В.'
+      },
+      {
+        id: 25,
+        type: 'single',
+        topic: 'Підсумки доби',
+        points: 1,
+        prompt: 'Яким був головний довгостроковий результат Української революції 1917–1921 рр. за підручником Власова і Кульчицького?',
+        options: [
+          'Повне відновлення незалежної соборної держави в межах усіх етнічних земель',
+          'Формування модерної української нації та досвіду державотворення, попри поразку',
+          'Перехід усієї території України під протекторат Османської імперії',
+          'Скасування поділу на Східну та Західну Україну'
+        ],
+        correct: 1,
+        hint: 'Поразка державності не перекреслила культурно-національних зрушень.',
+        explanation: 'Попри поразку збройної боротьби, революція сформувала державотворчу традицію та консолідувала українську націю.'
+      }
+    ];
+
+    const MAX_SCORE = QUESTIONS.reduce((sum, q) => sum + q.points, 0);
+    const STORAGE_KEY = 'nmt_history_1917_1921_v1';
+
+    // =========================================================================
+    // СТАН ДОДАТКУ
+    // =========================================================================
+    let state = {
+      mode: 'training', // 'training' | 'study' | 'exam'
+      currentIndex: 0,
+      answers: {}, // qId -> answer data
+      checked: {}, // qId -> { score, max, isCorrect }
+      flags: {}, // qId -> boolean
+      finished: false,
+      onlyErrors: false,
+      studyFilter: 'all',
+      examSecondsLeft: 45 * 60
+    };
+
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Не вдалося завантажити стан:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Не вдалося зберегти стан:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // ОЦІНЮВАННЯ (12-БАЛЬНА ШКАЛА ТА НМТ)
+    // =========================================================================
+    function computeScore() {
+      let score = 0;
+      for (const q of QUESTIONS) {
+        const res = state.checked[q.id];
+        if (res) score += res.score;
+      }
+      return score;
+    }
+
+    function calcGrade12(score) {
+      if (score <= 0) return 1;
+      const ratio = score / MAX_SCORE;
+      return Math.max(1, Math.min(12, Math.round(ratio * 12)));
+    }
+
+    function calcApproxNMT(score) {
+      const ratio = score / MAX_SCORE;
+      return Math.round(100 + ratio * 100);
+    }
+
+    function updateStatsBar() {
+      const score = computeScore();
+      const grade12 = calcGrade12(score);
+      const nmt = calcApproxNMT(score);
+      const answeredCount = Object.keys(state.checked).length;
+
+      document.getElementById('stat-mode').textContent =
+        state.mode === 'exam' ? 'Перевірка (НМТ)' : 'Тренування';
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('stat-max-score').textContent = MAX_SCORE;
+      document.getElementById('stat-grade12').textContent = grade12;
+      document.getElementById('stat-nmt-approx').textContent = nmt;
+
+      if (state.mode === 'exam') {
+        document.getElementById('stat-timer-label').textContent = 'Час НМТ';
+        const m = Math.floor(state.examSecondsLeft / 60).toString().padStart(2, '0');
+        const s = (state.examSecondsLeft % 60).toString().padStart(2, '0');
+        document.getElementById('stat-timer-value').textContent = `${m}:${s}`;
+      } else {
+        document.getElementById('stat-timer-label').textContent = 'Перевірено';
+        document.getElementById('stat-timer-value').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      }
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      if (state.mode !== 'exam' || state.finished) return;
+      timerInterval = setInterval(() => {
+        if (state.examSecondsLeft > 0) {
+          state.examSecondsLeft -= 1;
+          saveState();
+          updateStatsBar();
+        } else {
+          clearInterval(timerInterval);
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // ПЕРЕМИКАННЯ РЕЖИМІВ
+    // =========================================================================
+    function switchMode(mode) {
+      state.mode = mode;
+      saveState();
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.className = 'mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      if (activeBtn) {
+        activeBtn.className = 'mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-800 shadow-sm';
+      }
+
+      const isStudy = mode === 'study';
+      document.getElementById('section-study').classList.toggle('hidden', !isStudy);
+      document.getElementById('section-quiz').classList.toggle('hidden', isStudy);
+
+      if (isStudy) {
+        clearInterval(timerInterval);
+        renderStudy();
+      } else {
+        startExamTimer();
+        renderQuiz();
+      }
+    }
+
+    // =========================================================================
+    // РЕНДЕР РЕЖИМУ «НАВЧАННЯ»
+    // =========================================================================
+    function renderStudy() {
+      const filtersEl = document.getElementById('study-filters');
+      const filterOptions = [
+        { id: 'all', label: 'Усі теми' },
+        ...STUDY_TOPICS.map(t => ({ id: t.id, label: t.tag }))
+      ];
+      filtersEl.innerHTML = filterOptions.map(f => {
+        const active = state.studyFilter === f.id;
+        return `<button onclick="setStudyFilter('${f.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+          active ? 'bg-indigo-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+        }">${f.label}</button>`;
+      }).join('');
+
+      const topics = state.studyFilter === 'all'
+        ? STUDY_TOPICS
+        : STUDY_TOPICS.filter(t => t.id === state.studyFilter);
+
+      document.getElementById('study-topics').innerHTML = topics.map(t => `
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-semibold">${t.tag}</span>
+          <h3 class="text-lg font-bold text-slate-900">${t.title}</h3>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            ${t.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      document.getElementById('study-figures').innerHTML = STUDY_FIGURES.map(fig => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+          <div class="font-bold text-slate-900 text-sm">${fig.name}</div>
+          <div class="text-xs font-semibold text-indigo-700">${fig.role}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${fig.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('study-timeline').innerHTML = STUDY_TIMELINE.map(row => `
+        <tr>
+          <td class="py-2.5 pr-4 font-semibold text-indigo-900 whitespace-nowrap">${row.date}</td>
+          <td class="py-2.5 pr-4 font-medium text-slate-900">${row.event}</td>
+          <td class="py-2.5 text-slate-600">${row.sig}</td>
+        </tr>
+      `).join('');
+    }
+
+    function setStudyFilter(id) {
+      state.studyFilter = id;
+      saveState();
+      renderStudy();
+    }
+
+    // =========================================================================
+    // РЕНДЕР ЗАВДАНЬ
+    // =========================================================================
+    function renderQuiz() {
+      updateStatsBar();
+      renderGrid();
+
+      const q = QUESTIONS[state.currentIndex];
+      const typeLabels = {
+        single: 'Одиничний вибір (А–Г)',
+        multiple: 'Множинний вибір (3 з 7)',
+        chronology: 'Хронологічна послідовність',
+        matching: 'Встановлення відповідності'
+      };
+
+      document.getElementById('q-number').textContent = `Завдання ${state.currentIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById('q-type-badge').textContent = typeLabels[q.type];
+      document.getElementById('q-points-badge').textContent = `Макс. ${q.points} ${q.points === 1 ? 'бал' : 'бали'}`;
+      document.getElementById('q-topic').textContent = q.topic;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      // Прапорець
+      const flagBtn = document.getElementById('btn-flag');
+      const isFlagged = !!state.flags[q.id];
+      flagBtn.className = isFlagged
+        ? 'px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 text-xs font-bold text-amber-900 transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition';
+      flagBtn.textContent = isFlagged ? '★ Повторити' : 'Повторити';
+
+      // Підказка
+      const hintBox = document.getElementById('q-hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = q.hint;
+
+      // Робоча область
+      const ws = document.getElementById('q-workspace');
+      ws.innerHTML = '';
+
+      if (q.type === 'single') {
+        renderSingle(q, ws);
+      } else if (q.type === 'multiple') {
+        renderMultiple(q, ws);
+      } else if (q.type === 'chronology') {
+        renderChronology(q, ws);
+      } else if (q.type === 'matching') {
+        renderMatching(q, ws);
+      }
+
+      // Фідбек
+      renderFeedback(q);
+
+      // Кнопки навігації
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-prev').classList.toggle('opacity-40', state.currentIndex === 0);
+      document.getElementById('btn-next').disabled = state.currentIndex === QUESTIONS.length - 1;
+      document.getElementById('btn-next').classList.toggle('opacity-40', state.currentIndex === QUESTIONS.length - 1);
+
+      const checkBtn = document.getElementById('btn-check');
+      if (state.mode === 'exam' && !state.finished) {
+        checkBtn.textContent = state.answers[q.id] !== undefined ? 'Відповідь збережено ✓' : 'Зберегти відповідь';
+      } else {
+        checkBtn.textContent = state.checked[q.id] ? 'Перевірити повторно' : 'Перевірити відповідь';
+      }
+    }
+
+    function renderSingle(q, container) {
+      const letters = ['А', 'Б', 'В', 'Г'];
+      const selected = state.answers[q.id];
+      const checked = state.checked[q.id];
+
+      q.options.forEach((opt, idx) => {
+        const isSel = selected === idx;
+        let cls = 'border-slate-200 bg-white hover:border-indigo-300 text-slate-800';
+        if ((state.mode === 'training' && checked) || state.finished) {
+          if (idx === q.correct) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+          else if (isSel) cls = 'border-rose-500 bg-rose-50 text-rose-950';
+        } else if (isSel) {
+          cls = 'border-indigo-600 bg-indigo-50 text-indigo-950';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${cls}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 font-bold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-medium">${opt}</span>
+        `;
+        btn.onclick = () => {
+          if (state.finished) return;
+          state.answers[q.id] = idx;
+          saveState();
+          if (state.mode === 'training') {
+            evaluateQuestion(q);
+          }
+          renderQuiz();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMultiple(q, container) {
+      const letters = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Є'];
+      const selected = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+      const checked = state.checked[q.id];
+
+      q.options.forEach((opt, idx) => {
+        const isSel = selected.includes(idx);
+        let cls = 'border-slate-200 bg-white hover:border-indigo-300 text-slate-800';
+        if ((state.mode === 'training' && checked) || state.finished) {
+          if (q.correct.includes(idx)) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+          else if (isSel) cls = 'border-rose-500 bg-rose-50 text-rose-950';
+        } else if (isSel) {
+          cls = 'border-indigo-600 bg-indigo-50 text-indigo-950';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${cls}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg ${isSel ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700'} font-bold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="text-sm font-medium">${opt}</span>
+        `;
+        btn.onclick = () => {
+          if (state.finished) return;
+          const next = new Set(selected);
+          if (next.has(idx)) {
+            next.delete(idx);
+          } else {
+            if (next.size >= 3) {
+              showToast('Можна обрати лише 3 варіанти відповіді.');
+              return;
+            }
+            next.add(idx);
+          }
+          state.answers[q.id] = Array.from(next);
+          saveState();
+          renderQuiz();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderChronology(q, container) {
+      if (!Array.isArray(state.answers[q.id])) {
+        state.answers[q.id] = q.items.map(i => i.id);
+        saveState();
+      }
+      const order = state.answers[q.id];
+      const mapById = Object.fromEntries(q.items.map(i => [i.id, i]));
+
+      order.forEach((id, idx) => {
+        const item = mapById[id];
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-white';
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-sm font-medium text-slate-900">${item.text}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="moveChrono(${q.id}, ${idx}, -1)" ${idx === 0 || state.finished ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50 disabled:opacity-35">↑</button>
+            <button type="button" onclick="moveChrono(${q.id}, ${idx}, 1)" ${idx === order.length - 1 || state.finished ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50 disabled:opacity-35">↓</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveChrono(qId, idx, delta) {
+      const order = [...state.answers[qId]];
+      const target = idx + delta;
+      if (target < 0 || target >= order.length) return;
+      [order[idx], order[target]] = [order[target], order[idx]];
+      state.answers[qId] = order;
+      saveState();
+      renderQuiz();
+    }
+
+    function renderMatching(q, container) {
+      if (!state.answers[q.id]) {
+        state.answers[q.id] = {};
+        saveState();
+      }
+      const currentMap = state.answers[q.id];
+
+      q.left.forEach(item => {
+        const chosen = currentMap[item.id] || '';
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white';
+        row.innerHTML = `
+          <div class="text-sm font-semibold text-slate-900">${item.text}</div>
+          <select onchange="setMatch(${q.id}, '${item.id}', this.value)" ${state.finished ? 'disabled' : ''} class="sm:w-1/2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-indigo-600">
+            <option value="">Оберіть варіант...</option>
+            ${q.right.map(r => `<option value="${r.key}" ${chosen === r.key ? 'selected' : ''}>${r.key}. ${r.text}</option>`).join('')}
+          </select>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function setMatch(qId, leftId, rightKey) {
+      state.answers[qId] = { ...(state.answers[qId] || {}), [leftId]: rightKey };
+      saveState();
+    }
+
+    // =========================================================================
+    // ПЕРЕВІРКА ТА ФІДБЕК
+    // =========================================================================
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id];
+      let score = 0;
+
+      if (q.type === 'single') {
+        score = ans === q.correct ? q.points : 0;
+      } else if (q.type === 'multiple') {
+        const chosen = Array.isArray(ans) ? ans : [];
+        const hits = chosen.filter(x => q.correct.includes(x)).length;
+        const wrongs = chosen.filter(x => !q.correct.includes(x)).length;
+        score = Math.max(0, Math.min(q.points, hits - wrongs));
+      } else if (q.type === 'chronology') {
+        const order = Array.isArray(ans) ? ans : [];
+        let matches = 0;
+        for (let i = 0; i < q.correctOrder.length; i++) {
+          if (order[i] === q.correctOrder[i]) matches++;
+        }
+        if (matches === 4) score = 3;
+        else if (matches === 2) score = 2;
+        else if (matches === 1) score = 1;
+        else score = 0;
+      } else if (q.type === 'matching') {
+        const map = ans || {};
+        let hits = 0;
+        for (const [k, v] of Object.entries(q.correctMap)) {
+          if (map[k] === v) hits++;
+        }
+        score = Math.min(q.points, hits);
+      }
+
+      const result = { score, max: q.points, isCorrect: score === q.points };
+      state.checked[q.id] = result;
+      saveState();
+      return result;
+    }
+
+    function checkCurrentAnswer() {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.mode === 'exam' && !state.finished) {
+        if (state.answers[q.id] === undefined) {
+          showToast('Спочатку оберіть відповідь.');
+          return;
+        }
+        saveState();
+        renderGrid();
+        showToast('Відповідь збережено для перевірки.');
+        return;
+      }
+      evaluateQuestion(q);
+      renderQuiz();
+    }
+
+    function renderFeedback(q) {
+      const box = document.getElementById('q-feedback');
+      const res = state.checked[q.id];
+      const show = (state.mode === 'training' && res) || state.finished;
+      if (!show || !res) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const good = res.score === res.max;
+      const partial = res.score > 0 && res.score < res.max;
+      box.className = `rounded-xl p-4 border text-sm fade-in space-y-1.5 ${
+        good ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+          : partial ? 'bg-amber-50 border-amber-200 text-amber-950'
+          : 'bg-rose-50 border-rose-200 text-rose-950'
+      }`;
+      box.innerHTML = `
+        <div class="font-bold">
+          ${good ? 'Правильно!' : partial ? 'Частково правильно.' : 'Є помилка.'}
+          (${res.score} / ${res.max} ${res.max === 1 ? 'бал' : 'балів'})
+        </div>
+        <p class="leading-relaxed">${q.explanation}</p>
+      `;
+    }
+
+    function toggleHint() {
+      document.getElementById('q-hint-box').classList.toggle('hidden');
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUESTIONS[state.currentIndex];
+      state.flags[q.id] = !state.flags[q.id];
+      saveState();
+      renderQuiz();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderQuiz();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderQuiz();
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = !!state.flags[q.id];
+        const res = state.checked[q.id];
+        const hasAns = state.answers[q.id] !== undefined;
+
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200';
+        if (state.finished && res) {
+          cls = res.score === res.max
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-400'
+            : res.score > 0
+            ? 'bg-amber-100 text-amber-900 border-amber-400'
+            : 'bg-rose-100 text-rose-900 border-rose-400';
+        } else if (state.mode === 'training' && res) {
+          cls = res.score === res.max
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-400'
+            : 'bg-rose-100 text-rose-900 border-rose-400';
+        } else if (hasAns) {
+          cls = 'bg-indigo-100 text-indigo-900 border-indigo-400';
+        }
+
+        const ring = isCurrent ? 'ring-2 ring-indigo-700 ring-offset-1' : '';
+        return `
+          <button onclick="jumpTo(${idx})" class="relative h-10 rounded-xl border text-xs font-bold transition ${cls} ${ring}">
+            ${idx + 1}
+            ${isFlagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpTo(idx) {
+      state.currentIndex = idx;
+      saveState();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // ЗАВЕРШЕННЯ ТА ЗВІТ
+    // =========================================================================
+    function finishSession() {
+      for (const q of QUESTIONS) {
+        evaluateQuestion(q);
+      }
+      state.finished = true;
+      clearInterval(timerInterval);
+      saveState();
+      renderQuiz();
+      renderSummary();
+      document.getElementById('summary-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderSummary() {
+      const panel = document.getElementById('summary-panel');
+      panel.classList.remove('hidden');
+
+      const score = computeScore();
+      const grade12 = calcGrade12(score);
+      const nmt = calcApproxNMT(score);
+
+      document.getElementById('summary-subtitle').textContent =
+        `Режим: ${state.mode === 'exam' ? 'Перевірка знань (НМТ)' : 'Тренування'} • Виконано 25 завдань`;
+      document.getElementById('sum-score').textContent = `${score} / ${MAX_SCORE}`;
+      document.getElementById('sum-grade12').textContent = `${grade12} / 12`;
+      document.getElementById('sum-nmt').textContent = `${nmt} балів`;
+
+      const list = document.getElementById('summary-list');
+      const items = QUESTIONS.filter(q => {
+        const res = state.checked[q.id] || { score: 0, max: q.points };
+        return state.onlyErrors ? res.score < res.max : true;
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = '<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm font-semibold text-emerald-900">Чудово! Помилок не виявлено.</div>';
+        return;
+      }
+
+      list.innerHTML = items.map(q => {
+        const res = state.checked[q.id] || { score: 0, max: q.points };
+        const ok = res.score === res.max;
+        return `
+          <div class="rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-slate-700">Завдання ${q.id} • ${q.topic}</span>
+              <span class="text-xs font-extrabold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${res.score} / ${res.max}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">${q.prompt}</p>
+            <p class="text-xs text-slate-600 mt-1.5">${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleErrorsFilter() {
+      state.onlyErrors = !state.onlyErrors;
+      document.getElementById('btn-errors-filter').textContent =
+        state.onlyErrors ? 'Показати всі завдання' : 'Показати лише помилки';
+      renderSummary();
+    }
+
+    function copyReport() {
+      const score = computeScore();
+      const grade12 = calcGrade12(score);
+      const nmt = calcApproxNMT(score);
+      const text = [
+        'НМТ Тренажер • Історія України (1917–1921, Власов і Кульчицький)',
+        `Тестовий бал: ${score} / ${MAX_SCORE}`,
+        `Оцінка за 12-бальною шкалою: ${grade12} / 12`,
+        `Орієнтовний бал НМТ: ${nmt}`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Звіт скопійовано у буфер обміну.');
+      } catch (e) {
+        showToast('Не вдалося скопіювати звіт.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetSession() {
+      clearInterval(timerInterval);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.checked = {};
+      state.flags = {};
+      state.finished = false;
+      state.onlyErrors = false;
+      state.examSecondsLeft = 45 * 60;
+      saveState();
+      document.getElementById('summary-panel').classList.add('hidden');
+      startExamTimer();
+      renderQuiz();
+      showToast('Спробу скинуто.');
+    }
+
+    // Ініціалізація
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchMode(state.mode || 'training');
+      if (state.finished) {
+        renderSummary();
+      }
+    });
+  </script>
+</body>
+</html>
